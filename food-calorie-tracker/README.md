@@ -6,9 +6,9 @@ This blueprint is written for another Muse: follow it to build your own "Food Ca
 
 ## 用途 / Purpose
 
-影一張食物相或上載相片，AI 辨認餐點內容，逐項估算食物名稱、份量、熱量（kcal）、蛋白質、碳水化合物、脂肪、糖、鈉同纖維。使用者可以修改份量、刪除誤認項目、補加漏認食物，確認後儲存為一餐（早餐／午餐／晚餐／小食）。首頁顯示今日總熱量、蛋白質進度、三大營養素、餐次記錄同近 7 天走勢；另設 widget，一眼睇今日熱量、蛋白質同最近一餐。所有數字係相片估算，誤差可能幾大，唔係醫療或營養診斷。
+影一張食物相或上載相片，AI 辨認餐點內容，逐項估算食物名稱、份量、熱量（kcal）、蛋白質、碳水化合物、脂肪、糖、鈉同纖維。使用者可以修改份量、刪除誤認項目、補加漏認食物，確認後儲存為一餐（早餐／午餐／晚餐／小食）。首頁顯示今日總熱量、每日卡路里 range（按健康活動數據估算，顯示已食落喺 range 邊個位置）、蛋白質進度、三大營養素、餐次記錄同近 7 天走勢；另設 widget，一眼睇今日熱量、蛋白質同最近一餐。所有數字係相片估算，誤差可能幾大，唔係醫療或營養診斷。
 
-Take or upload a food photo and let AI identify the meal, estimating each item's name, portion, calories (kcal), protein, carbohydrates, fat, sugar, sodium, and fibre. The user can adjust portions, remove misidentified items, add missed foods, and save the confirmed result as a meal (breakfast / lunch / dinner / snack). The home page shows today's total calories, protein progress, macronutrients, meal records, and the last-7-days trend; a widget shows today's calories, protein, and the latest meal at a glance. All figures are photo-based estimates with potentially large error, not medical or nutrition diagnosis.
+Take or upload a food photo and let AI identify the meal, estimating each item's name, portion, calories (kcal), protein, carbohydrates, fat, sugar, sodium, and fibre. The user can adjust portions, remove misidentified items, add missed foods, and save the confirmed result as a meal (breakfast / lunch / dinner / snack). The home page shows today's total calories, a daily calorie range (estimated from health activity data, showing where intake sits within the range), protein progress, macronutrients, meal records, and the last-7-days trend; a widget shows today's calories, protein, and the latest meal at a glance. All figures are photo-based estimates with potentially large error, not medical or nutrition diagnosis.
 
 ## 製作前先詢問使用者（情境式問卷） / Ask the User First (Scenario Questionnaire)
 
@@ -34,12 +34,12 @@ Before building from this blueprint, ask about the conditions below, adjust acco
 
 ### 本空間專屬狀況 / Space-Specific Situation
 
-7. **每日目標？** ★ 先唔定死，只顯示攝取同蛋白質進度／自訂熱量同蛋白質目標（目標由使用者自己定，唔好代佢做醫療建議）。
+7. **每日目標？** ★ 每日卡路里用一個 range 顯示，按使用者健康活動數據（基礎消耗＋活動消耗／步數）估算每日總消耗再定 range，顯示已食／range 位置同仲可以食幾多，超咗標示；唔係單一上限數字／自訂 range 同蛋白質目標（唔好做醫療建議）。飲品預設走甜（無糖）計，除非使用者講明有糖。
 8. **要追蹤邊啲營養素？** ★ 熱量、蛋白質、碳水、脂肪、糖、鈉、纖維／只睇熱量同蛋白質。
 9. **相片點處理？** ★ 分析後可保留縮圖方便回顧，使用者可刪／分析完即刪相，只留數字。
 10. **Widget 顯示咩？** ★ 今日熱量、蛋白質、最近一餐／只顯示今日熱量同目標進度。
 
-7. **Daily targets?** ★ No fixed target at first; show intake and protein progress only / custom calorie and protein targets (set by the user; do not give medical advice for them).
+7. **Daily targets?** ★ Show daily calories as a range estimated from the user's health activity data (basal + active energy / steps) for total daily expenditure, showing intake position within the range and how much room remains, flagging over-range; not a single cap / custom range and protein target (no medical advice). Drinks default to unsweetened （走甜） unless the user says otherwise.
 8. **Which nutrients to track?** ★ Calories, protein, carbohydrates, fat, sugar, sodium, and fibre / calories and protein only.
 9. **How are photos handled?** ★ Keep a thumbnail after analysis for review, deletable by the user / delete the photo right after analysis and keep only the numbers.
 10. **What does the widget show?** ★ Today's calories, protein, and latest meal / today's calories and target progress only.
@@ -59,13 +59,15 @@ Before building from this blueprint, ask about the conditions below, adjust acco
 
 ## 製作方法（順序） / Build Method (In Order)
 
-1. 定分析流程：使用者影相／上載 → AI 辨認逐項食物同估算份量 → 回傳每項熱量、蛋白質、碳水、脂肪、糖、鈉、纖維同信心程度 → 使用者逐項改份量（營養素按比例即時重算）、刪誤認、補漏認 → 確認先儲存。唔好未確認就自動入帳。
+1. 飲品預設走甜：分析飲品時預設無糖／走甜計熱量同糖，除非使用者補充講明有糖或正常甜度，介面要標示呢個預設俾使用者改。
+2. 定分析流程：使用者影相／上載 → AI 辨認逐項食物同估算份量 → 回傳每項熱量、蛋白質、碳水、脂肪、糖、鈉、纖維同信心程度 → 使用者逐項改份量（營養素按比例即時重算）、刪誤認、補漏認 → 確認先儲存。唔好未確認就自動入帳。
 2. 份量估算要俾參照：用常見單位（碗、件、克、毫升）同食物大小參照（例如掌心、拳頭），並顯示估算範圍或信心程度，唔好扮精確。
 3. 建 fullstack 空間，先寫 actions 再做 UI：影相／上載大按鈕、分析結果逐項卡片、今日總攝取、蛋白質進度條、餐次列表、近 7 天走勢圖、刪除記錄。
 4. Widget：細尺寸顯示今日熱量同蛋白質；中／大尺寸加目標進度、最近一餐同近 7 天小圖。撳 widget 入返空間影相記錄。
 5. 空狀態引導：未有記錄時顯示點樣影第一餐，唔放假餐飲數字。
 
-1. Define the analysis flow: the user takes/uploads a photo → AI identifies each food item and estimates portions → returns calories, protein, carbohydrates, fat, sugar, sodium, fibre, and a confidence level per item → the user adjusts each portion (nutrients recalculate proportionally in real time), removes misidentifications, and adds missed items → only save after confirmation. Never auto-log before confirmation.
+1. Drinks default unsweetened: estimate drink calories and sugar as unsweetened （走甜） unless the user notes sugar/normal sweetness; label this default in the UI so it can be changed.
+2. Define the analysis flow: the user takes/uploads a photo → AI identifies each food item and estimates portions → returns calories, protein, carbohydrates, fat, sugar, sodium, fibre, and a confidence level per item → the user adjusts each portion (nutrients recalculate proportionally in real time), removes misidentifications, and adds missed items → only save after confirmation. Never auto-log before confirmation.
 2. Give portion references: use common units (bowls, pieces, grams, millilitres) and size references (for example palm or fist), and show an estimated range or confidence level instead of pretending to be precise.
 3. Build a fullstack space, writing the actions before the UI: a large take/upload photo button, per-item analysis cards, today's total intake, a protein progress bar, the meal list, a last-7-days trend chart, and record deletion.
 4. Widget: the small size shows today's calories and protein; medium/large sizes add target progress, the latest meal, and a small last-7-days chart. Tapping the widget opens the space to log a meal.
@@ -93,14 +95,14 @@ Actions: `addmeal` (save a confirmed meal), `listmeals` (meal list), `deletemeal
 
 - 影相／上載分析：逐項食物、份量、熱量、蛋白質、碳水、脂肪、糖、鈉、纖維、信心程度。
 - 份量可改，營養素按比例即時重算；可刪誤認項目、補加漏認食物；確認先儲存。
-- 今日總熱量、蛋白質進度、三大營養素、餐次記錄（早午晚小食）、刪除記錄。
+- 今日總熱量、每日卡路里 range（健康活動數據估算，低過／入面／超咗標示）、蛋白質進度、三大營養素、餐次記錄（早午晚小食）、刪除記錄。飲品預設走甜。
 - 近 7 天熱量同蛋白質走勢。
 - Widget：今日熱量、蛋白質、最近一餐（中／大尺寸加進度同走勢小圖），撳入空間。
 - 標明係相片估算、誤差可能大；冇記錄顯示空狀態，唔用假數字。
 
 - Photo analysis: per-item foods, portions, calories, protein, carbohydrates, fat, sugar, sodium, fibre, and confidence.
 - Editable portions with proportional real-time nutrient recalculation; remove misidentified items and add missed foods; save only after confirmation.
-- Today's total calories, protein progress, macronutrients, meal records (breakfast/lunch/dinner/snack), and record deletion.
+- Today's total calories, daily calorie range (from health activity data; below/within/over flagged), protein progress, macronutrients, meal records (breakfast/lunch/dinner/snack), and record deletion. Drinks default unsweetened.
 - Last-7-days calorie and protein trend.
 - Widget: today's calories, protein, and latest meal (medium/large sizes add progress and a small trend chart), tapping opens the space.
 - Label figures as photo-based estimates with potentially large error; show an empty state when there are no records, never fake numbers.
@@ -109,6 +111,7 @@ Actions: `addmeal` (save a confirmed meal), `listmeals` (meal list), `deletemeal
 
 | 項目 / Item | 頻率 / Frequency | 做什麼 / What to Do |
 |---|---|---|
+| 每日更新 / Daily update | 每晚 23:45 / Every night 23:45 | 讀當日健康活動數據更新每日卡路里 range 同今日攝取位置；只讀一次，配合健康資料讀取限制 / Read that day's health activity data once to update the daily calorie range and intake position, respecting health-data read limits |
 | 每日小結（可選） / Daily summary (optional) | 每晚 / Every evening | 依問卷回報偏好，send 今日總熱量同蛋白質；冇記錄就唔好湊數 / Per the reporting preference, send today's total calories and protein; do not pad when nothing was logged |
 | 每週回顧（可選） / Weekly review (optional) | 每週 / Weekly | 近 7 天平均熱量同蛋白質趨勢，唔做醫療判斷 / Last-7-days average calorie and protein trend, with no medical judgement |
 
@@ -148,7 +151,7 @@ The blueprint must never contain personal information: no user name, account, pe
 
 - [ ] 影相／上載後逐項分析正確顯示，含熱量、蛋白質同其他營養素 / Photo analysis displays per-item results correctly, including calories, protein, and other nutrients
 - [ ] 改份量後營養素按比例重算，刪／補項目正常 / Portion edits recalculate nutrients proportionally; removing/adding items works
-- [ ] 確認先儲存，今日總攝取同蛋白質進度正確 / Saving happens only after confirmation; today's totals and protein progress are correct
+- [ ] 確認先儲存，今日總攝取、卡路里 range 位置同蛋白質進度正確；飲品預設走甜 / Saving happens only after confirmation; today's totals, calorie-range position, and protein progress are correct; drinks default unsweetened
 - [ ] 近 7 天走勢同餐次記錄一致，刪除記錄正常 / Last-7-days trend matches meal records; record deletion works
 - [ ] Widget 今日熱量、蛋白質、最近一餐正確，撳入空間 / Widget shows today's calories, protein, and latest meal correctly and opens the space
 - [ ] 冇記錄時空狀態，冇假數字；估算誤差提示存在 / Empty state with no records and no fake numbers; estimate-error notice is present
