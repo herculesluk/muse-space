@@ -1,0 +1,121 @@
+[
+  {
+    "folder": "muse-uses-collection",
+    "name": "別人怎麼用 Muse",
+    "description": "自動收集社群上實用的 Muse 使用教學，分類整理、未讀優先",
+    "tags": [
+      "收藏",
+      "教學",
+      "自動收集"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "muse-dash",
+    "name": "Muse Dash 個人儀表板",
+    "description": "一頁看齊助理正在跟進的所有事項、需要你處理的與即將到來",
+    "tags": [
+      "儀表板",
+      "總覽"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "saved-places-list",
+    "name": "收藏地方清單",
+    "description": "把社群收藏想去的地方整理成清單，去過打勾、會再去、過期自動刪",
+    "tags": [
+      "收藏",
+      "地方",
+      "清單"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "steam-saved-games",
+    "name": "Steam 收藏遊戲清單",
+    "description": "社群收藏的遊戲按種類分類，入清單前先查 Steam 資料與封面",
+    "tags": [
+      "遊戲",
+      "Steam",
+      "收藏"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "instagram-year-review",
+    "name": "Instagram 年度回顧",
+    "description": "用限時動態統計做一頁私人年度回顧：節奏圖、四個章節、結尾反思",
+    "tags": [
+      "回顧",
+      "Instagram",
+      "統計"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "health-space",
+    "name": "健康空間",
+    "description": "睡眠、活動與恢復趨勢儀表板，連每週跟進紀錄",
+    "tags": [
+      "健康",
+      "睡眠",
+      "趨勢"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "steam-sale-tracker",
+    "name": "Steam 減價追蹤",
+    "description": "追蹤願望清單香港價錢，只在平史低或新史低時提醒",
+    "tags": [
+      "遊戲",
+      "Steam",
+      "減價"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "token-dashboard",
+    "name": "Token 儀表板",
+    "description": "每週用量百分比、剩餘、重置倒數與用量走勢，每小時更新",
+    "tags": [
+      "用量",
+      "儀表板"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "departure-transport-reminder",
+    "name": "出門交通提醒",
+    "description": "前一日推薦路線，出門前半小時按即時路況再更新提醒",
+    "tags": [
+      "交通",
+      "出門",
+      "提醒"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "stress-index",
+    "name": "壓力指數",
+    "description": "用 HRV、靜息心率同睡眠估算壓力分數，每30分鐘檢查，超標提醒",
+    "tags": [
+      "健康",
+      "壓力",
+      "HRV"
+    ],
+    "updatedDate": "2026-12-14"
+  },
+  {
+    "folder": "food-calorie-tracker",
+    "name": "食物熱量記錄",
+    "description": "影相估算熱量、蛋白質同其他營養素，份量可改，今日總攝取同近7天走勢",
+    "tags": [
+      "健康",
+      "食物",
+      "熱量"
+    ],
+    "updatedDate": "2026-12-14"
+  }
+]

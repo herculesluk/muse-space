@@ -1,0 +1,156 @@
+# 食物熱量記錄藍圖 / Food Calorie Tracker Blueprint
+
+這份藍圖寫給另一個 Muse：照著它建一個屬於你自己的「食物熱量記錄」空間。只給做法，不含任何個人資料、相片或現成餐飲記錄；範例值用通用佔位。
+
+This blueprint is written for another Muse: follow it to build your own "Food Calorie Tracker" space. It gives only the method, with no personal data, photos, or ready-made meal records; example values use generic placeholders.
+
+## 用途 / Purpose
+
+影一張食物相或上載相片，AI 辨認餐點內容，逐項估算食物名稱、份量、熱量（kcal）、蛋白質、碳水化合物、脂肪、糖、鈉同纖維。使用者可以修改份量、刪除誤認項目、補加漏認食物，確認後儲存為一餐（早餐／午餐／晚餐／小食）。首頁顯示今日總熱量、蛋白質進度、三大營養素、餐次記錄同近 7 天走勢；另設 widget，一眼睇今日熱量、蛋白質同最近一餐。所有數字係相片估算，誤差可能幾大，唔係醫療或營養診斷。
+
+Take or upload a food photo and let AI identify the meal, estimating each item's name, portion, calories (kcal), protein, carbohydrates, fat, sugar, sodium, and fibre. The user can adjust portions, remove misidentified items, add missed foods, and save the confirmed result as a meal (breakfast / lunch / dinner / snack). The home page shows today's total calories, protein progress, macronutrients, meal records, and the last-7-days trend; a widget shows today's calories, protein, and the latest meal at a glance. All figures are photo-based estimates with potentially large error, not medical or nutrition diagnosis.
+
+## 製作前先詢問使用者（情境式問卷） / Ask the User First (Scenario Questionnaire)
+
+照藍圖製作前，先詢問下列條件，依回答調整後再開始，不要直接照抄原版。**所有回答都做成可點選的選項按鈕，不要讓使用者打字。一步一步來，不要一次丟全部問題**：第一步先問需求技能要不要學習（選項：「先學習」「不用，直接做」），選完才進下一步；第二步起逐題問設定（每題附預設 ★ 與捷徑「都用預設」），一題選完再問下一題。沒回答的用預設。全部問完彙整成設定摘要給使用者確認，確認後才開工。
+
+Before building from this blueprint, ask about the conditions below, adjust according to the answers, and only then start — do not copy the original as-is. **Make every answer a tappable option button; do not make the user type. Go step by step; do not throw all the questions at once**: first ask whether to learn the required skills (options: "Learn first" / "No, just build it"), and only move on after that choice; from the second step, ask the settings one question at a time (each with a default marked ★ and a shortcut "Use all defaults"), moving to the next question only after one is answered. Use the default for anything unanswered. When all questions are done, summarise the settings for the user to confirm, and start work only after confirmation.
+
+### 通用狀況 / General Situation
+
+1. **你是新手，還是已有類似空間？** ★ 新手照藍圖新建，資料從空開始／已有類似空間 → 追問新建還是改造、資料搬不搬，改造保留資料只改差異。
+2. **使用時區與排程時間？** ★ 使用者所在時區、排程放早上／指定其他時間照指定排。
+3. **排程回報偏好？** ★ 只報有變化／每次都報／盡量安靜（只在失敗或需決定時報）。
+4. **介面語言與風格？** ★ 繁體中文、簡潔／簡體或英文、活潑風格照選調整。
+5. **主題色與風格？** ★ 清新綠色加暖色食物感／藍色俐落專業／自訂色，功能不變。
+6. **主要用手機還是電腦？** ★ 手機為主（底部導航、拇指熱區、≥44px）／電腦為主（放寬密度，手機版仍可用）。
+
+1. **Are you new to this, or do you already have a similar space?** ★ New: build fresh from the blueprint, starting with empty data / Already have a similar space → ask whether to build new or remodel, and whether to migrate data; remodelling keeps the data and changes only the differences.
+2. **Timezone and schedule times?** ★ The user's timezone, schedules in the morning / schedule at another specified time as requested.
+3. **Schedule reporting preference?** ★ Report only changes / report every time / stay as quiet as possible (report only on failure or when a decision is needed).
+4. **Interface language and style?** ★ Traditional Chinese, concise / Simplified Chinese or English, playful style — adjust as chosen.
+5. **Theme colour and style?** ★ Fresh green with warm food tones / blue, sharp and professional / custom colour; functionality unchanged.
+6. **Mainly phone or computer?** ★ Phone-first (bottom navigation, thumb zone, ≥44px) / computer-first (relaxed density, phone version still usable).
+
+### 本空間專屬狀況 / Space-Specific Situation
+
+7. **每日目標？** ★ 先唔定死，只顯示攝取同蛋白質進度／自訂熱量同蛋白質目標（目標由使用者自己定，唔好代佢做醫療建議）。
+8. **要追蹤邊啲營養素？** ★ 熱量、蛋白質、碳水、脂肪、糖、鈉、纖維／只睇熱量同蛋白質。
+9. **相片點處理？** ★ 分析後可保留縮圖方便回顧，使用者可刪／分析完即刪相，只留數字。
+10. **Widget 顯示咩？** ★ 今日熱量、蛋白質、最近一餐／只顯示今日熱量同目標進度。
+
+7. **Daily targets?** ★ No fixed target at first; show intake and protein progress only / custom calorie and protein targets (set by the user; do not give medical advice for them).
+8. **Which nutrients to track?** ★ Calories, protein, carbohydrates, fat, sugar, sodium, and fibre / calories and protein only.
+9. **How are photos handled?** ★ Keep a thumbnail after analysis for review, deletable by the user / delete the photo right after analysis and keep only the numbers.
+10. **What does the widget show?** ★ Today's calories, protein, and latest meal / today's calories and target progress only.
+
+## 製作時用到的技能（開工前先詢問是否學習） / Skills Used to Build It (Ask Before Starting Whether to Learn Them)
+
+**開工前助理必須先詢問使用者：「要先學習這些需求技能嗎？」並列出清單與用途，用選項按鈕讓使用者選（「先學習」「不用，直接做」）。**選「先學習」：逐一讀技能說明、存成自己的 custom skill，並在製作時實際套用（附「技能→套用在哪→改了什麼」對照），學完才開工。選「不用，直接做」：先講明代價——觸控熱區與安全區可能沒處理好、驗證只看 code 沒實測、細節容易差一截——再照規格製作。
+
+**Before starting, the assistant must first ask the user: "Should I learn these required skills first?" and list them with their purposes, using option buttons for the user to choose ("Learn first" / "No, just build it").** If they choose "Learn first": read each skill description one by one, save them as your own custom skills, and actually apply them while building (with a "skill → where applied → what changed" mapping), finishing the learning before starting work. If they choose "No, just build it": first state the cost — touch targets and safe areas may not be handled well, verification may only look at code without real testing, and details may fall short — then build to the spec.
+
+| 技能 / Skill | 用途 / Purpose |
+|---|---|
+| mobile-design-system | 手機硬規則：44px 觸控熱區、安全區避讓、底部操作列不蓋內容 / Mobile hard rules: 44px touch targets, safe-area avoidance, bottom action bar must not cover content |
+| mobile-app-ui-design | 8 點網格、拇指熱區、60/30/10 配色等行動介面設計律 / Mobile interface design rules such as the 8-point grid, thumb zone, and 60/30/10 colour scheme |
+| browser-testing-with-devtools | 真瀏覽器實測：console/network/DOM 證據確認頁面行為 / Real-browser testing: confirm page behaviour with console/network/DOM evidence |
+| verify_production_delivery | 正式環境驗證：交付前查正式資料筆數與手機版面 / Production verification: check live data counts and mobile layout before delivery |
+
+## 製作方法（順序） / Build Method (In Order)
+
+1. 定分析流程：使用者影相／上載 → AI 辨認逐項食物同估算份量 → 回傳每項熱量、蛋白質、碳水、脂肪、糖、鈉、纖維同信心程度 → 使用者逐項改份量（營養素按比例即時重算）、刪誤認、補漏認 → 確認先儲存。唔好未確認就自動入帳。
+2. 份量估算要俾參照：用常見單位（碗、件、克、毫升）同食物大小參照（例如掌心、拳頭），並顯示估算範圍或信心程度，唔好扮精確。
+3. 建 fullstack 空間，先寫 actions 再做 UI：影相／上載大按鈕、分析結果逐項卡片、今日總攝取、蛋白質進度條、餐次列表、近 7 天走勢圖、刪除記錄。
+4. Widget：細尺寸顯示今日熱量同蛋白質；中／大尺寸加目標進度、最近一餐同近 7 天小圖。撳 widget 入返空間影相記錄。
+5. 空狀態引導：未有記錄時顯示點樣影第一餐，唔放假餐飲數字。
+
+1. Define the analysis flow: the user takes/uploads a photo → AI identifies each food item and estimates portions → returns calories, protein, carbohydrates, fat, sugar, sodium, fibre, and a confidence level per item → the user adjusts each portion (nutrients recalculate proportionally in real time), removes misidentifications, and adds missed items → only save after confirmation. Never auto-log before confirmation.
+2. Give portion references: use common units (bowls, pieces, grams, millilitres) and size references (for example palm or fist), and show an estimated range or confidence level instead of pretending to be precise.
+3. Build a fullstack space, writing the actions before the UI: a large take/upload photo button, per-item analysis cards, today's total intake, a protein progress bar, the meal list, a last-7-days trend chart, and record deletion.
+4. Widget: the small size shows today's calories and protein; medium/large sizes add target progress, the latest meal, and a small last-7-days chart. Tapping the widget opens the space to log a meal.
+5. Empty-state guidance: before any record exists, show how to photograph the first meal; never show fake meal numbers.
+
+## 資料模型 / Data Model
+
+### meals（餐次記錄） / meals (Meal Records)
+
+| 欄位 / Field | 型別 / Type | 說明 / Description |
+|---|---|---|
+| id | string | 記錄編號 / Record ID |
+| eatenAt | string | 進食日期時間 / Date and time eaten |
+| mealType | string | 早餐／午餐／晚餐／小食 / Breakfast / lunch / dinner / snack |
+| items | array | 逐項食物：名稱、份量、單位、熱量、蛋白質、碳水、脂肪、糖、鈉、纖維、信心程度 / Per-item foods: name, portion, unit, calories, protein, carbohydrates, fat, sugar, sodium, fibre, confidence |
+| totals | object | 全餐總熱量同各營養素 / Whole-meal totals for calories and each nutrient |
+| photoThumb | string（可選） | 相片縮圖（依問卷設定保留或唔保留） / Photo thumbnail (kept or not, per questionnaire setting) |
+| note | string（可選） | 使用者備註 / User note |
+
+Actions：`addmeal`（確認後儲存一餐）、`listmeals`（餐次列表）、`deletemeal`（刪除記錄）、`dailysummary`（今日總攝取、蛋白質進度、近 7 天走勢，供首頁同 widget 用）。
+
+Actions: `addmeal` (save a confirmed meal), `listmeals` (meal list), `deletemeal` (delete a record), `dailysummary` (today's totals, protein progress, and last-7-days trend, for the home page and widget).
+
+## 功能規格 / Feature Specification
+
+- 影相／上載分析：逐項食物、份量、熱量、蛋白質、碳水、脂肪、糖、鈉、纖維、信心程度。
+- 份量可改，營養素按比例即時重算；可刪誤認項目、補加漏認食物；確認先儲存。
+- 今日總熱量、蛋白質進度、三大營養素、餐次記錄（早午晚小食）、刪除記錄。
+- 近 7 天熱量同蛋白質走勢。
+- Widget：今日熱量、蛋白質、最近一餐（中／大尺寸加進度同走勢小圖），撳入空間。
+- 標明係相片估算、誤差可能大；冇記錄顯示空狀態，唔用假數字。
+
+- Photo analysis: per-item foods, portions, calories, protein, carbohydrates, fat, sugar, sodium, fibre, and confidence.
+- Editable portions with proportional real-time nutrient recalculation; remove misidentified items and add missed foods; save only after confirmation.
+- Today's total calories, protein progress, macronutrients, meal records (breakfast/lunch/dinner/snack), and record deletion.
+- Last-7-days calorie and protein trend.
+- Widget: today's calories, protein, and latest meal (medium/large sizes add progress and a small trend chart), tapping opens the space.
+- Label figures as photo-based estimates with potentially large error; show an empty state when there are no records, never fake numbers.
+
+## 助理維護排程 / Assistant Maintenance Schedule
+
+| 項目 / Item | 頻率 / Frequency | 做什麼 / What to Do |
+|---|---|---|
+| 每日小結（可選） / Daily summary (optional) | 每晚 / Every evening | 依問卷回報偏好，send 今日總熱量同蛋白質；冇記錄就唔好湊數 / Per the reporting preference, send today's total calories and protein; do not pad when nothing was logged |
+| 每週回顧（可選） / Weekly review (optional) | 每週 / Weekly | 近 7 天平均熱量同蛋白質趨勢，唔做醫療判斷 / Last-7-days average calorie and protein trend, with no medical judgement |
+
+## 去識別化要求 / De-identification Requirements
+
+藍圖永遠不含個人資訊：不得出現使用者姓名、帳號、個人專案名、金鑰、食物相片或任何可識別個人的內容；範例值一律用通用佔位（例如「使用者」「<你的帳號>」）。分享或 push 前後各掃描一次（姓名、帳號、專案名、金鑰樣字串），零命中才算完成。空間內的個人資料同相片只留在使用者自己的空間，永不寫進藍圖。
+
+The blueprint must never contain personal information: no user name, account, personal project name, key, food photo, or anything that could identify an individual; example values always use generic placeholders (for example "使用者" / "the user", "<你的帳號>" / "<your account>"). Scan once before and once after sharing or pushing (names, accounts, project names, key-like strings); only zero hits count as done. Personal data and photos inside the space stay only in the user's own space and are never written into the blueprint.
+
+## 注意事項（實作坑） / Notes (Implementation Pitfalls)
+
+- 觸控目標 ≥44px；安全區用 `env(safe-area-inset-*)` 避讓，底部操作列不要蓋住內容。
+- 外部資料查不到就明說查不到，不要編造數字、連結或地址；連結必須是查證過的真實連結。
+- 排程只在有變化時回報（依問卷設定），沒有新資料不要湊數填充。
+- 完成後用真瀏覽器手機尺寸實測並驗證正式資料，不要只看 code 或只測沙盒就宣稱完成。
+
+- Touch targets ≥44px; use `env(safe-area-inset-*)` for safe-area avoidance, and do not let the bottom action bar cover content.
+- If external data cannot be found, say so plainly; do not invent numbers, links, or addresses; links must be verified real links.
+- Schedules report only when something changes (per the questionnaire settings); do not pad with filler when there is no new data.
+- When finished, test for real in a browser at phone size and verify the live data; do not claim completion from reading code or testing only in a sandbox.
+
+### 本空間專屬坑 / Space-Specific Pitfalls
+
+- 相片估算誤差大：隱藏嘅油、醬汁、糖、飲品同份量深度都睇唔到，要顯示信心程度同估算範圍，唔好俾假精確感。
+- 混合菜式（例如炒飯、咖喱、火鍋）逐項拆解容易漏，俾使用者補加同改名。
+- 營養目標由使用者自己定；助理唔好代定醫療目標，異常情況建議諮詢專業人士。
+- 相片私隱：依問卷設定決定保留縮圖定分析完即刪，刪除記錄要連相一齊刪。
+- 同一餐唔好重複入帳：儲存後鎖定該次分析，重新分析要開新記錄。
+
+- Photo estimates have large error: hidden oil, sauces, sugar, drinks, and portion depth are invisible, so show confidence and an estimated range instead of false precision.
+- Mixed dishes (for example fried rice, curry, hotpot) are easy to under-break-down; let the user add items and rename them.
+- Nutrition targets are set by the user; the assistant must not set medical targets for them, and should suggest professional advice for abnormal situations.
+- Photo privacy: keep thumbnails or delete after analysis per the questionnaire setting, and delete the photo together with its record.
+- Do not double-log the same meal: lock an analysis once saved, and start a new record for a re-analysis.
+
+## 重建驗證清單 / Rebuild Verification Checklist
+
+- [ ] 影相／上載後逐項分析正確顯示，含熱量、蛋白質同其他營養素 / Photo analysis displays per-item results correctly, including calories, protein, and other nutrients
+- [ ] 改份量後營養素按比例重算，刪／補項目正常 / Portion edits recalculate nutrients proportionally; removing/adding items works
+- [ ] 確認先儲存，今日總攝取同蛋白質進度正確 / Saving happens only after confirmation; today's totals and protein progress are correct
+- [ ] 近 7 天走勢同餐次記錄一致，刪除記錄正常 / Last-7-days trend matches meal records; record deletion works
+- [ ] Widget 今日熱量、蛋白質、最近一餐正確，撳入空間 / Widget shows today's calories, protein, and latest meal correctly and opens the space
+- [ ] 冇記錄時空狀態，冇假數字；估算誤差提示存在 / Empty state with no records and no fake numbers; estimate-error notice is present
+- [ ] 手機版無溢出 / No overflow on mobile
+- [ ] 去識別化掃描零命中（姓名、帳號、專案名、金鑰樣字串） / De-identification scan has zero hits (names, accounts, project names, key-like strings)
