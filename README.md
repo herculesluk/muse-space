@@ -14,3 +14,4 @@ A collection of blueprints for sharing how spaces are built: give a blueprint li
 | [健康空間 / Health Space](health-space/README.md) | 睡眠、活動與恢復趨勢儀表板，連每週跟進紀錄 / Sleep, activity, and recovery trend dashboard with weekly check-in records | 2026-12-14 |
 | [Steam 減價追蹤 / Steam Sale Tracker](steam-sale-tracker/README.md) | 追蹤願望清單香港價錢，只在平史低或新史低時提醒 / Tracks wishlist prices in Hong Kong dollars, alerting only at or below historical lows | 2026-12-14 |
 | [Token 儀表板 / Token Dashboard](token-dashboard/README.md) | 每週用量百分比、剩餘、重置倒數與用量走勢，每小時更新 / Weekly usage percentage, remaining quota, reset countdown, and usage trend, updated hourly | 2026-12-14 |
+| [出門交通提醒 / Departure Transport Reminder](departure-transport-reminder/README.md) | 前一日推薦路線，出門前半小時按即時路況再更新，兩版並排顯示 / Route recommended the evening before, updated thirty minutes before departure based on live traffic, both versions side by side | 2026-12-14 |
