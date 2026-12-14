@@ -58,7 +58,7 @@ Before building from this blueprint, ask about the conditions below and adjust a
 ## 製作方法（順序） / Build Method (In Order)
 
 1. 建 fullstack 空間與資料表，先寫 actions 再做 UI。
-2. 首頁：未讀數字大標題、分類比例條（可點篩選）、卡片列表、搜尋與篩選列（sticky 毛玻璃）。
+2. 首頁：未讀數字大標題、分類比例條（可點篩選；分類數字只顯示未讀數量，全部睇晒顯示 0）、卡片列表、搜尋與篩選列（sticky 毛玻璃）。
 3. 排序：未讀排最上（未讀內新到舊），已讀排後面。
 4. 「看原文」點擊時自動標記已讀，未讀數字即時更新，該則跌落已讀區。
 5. 收藏、標已讀、分類／收藏／未讀篩選、搜尋、手動貼連結收錄（平台自動偵測、重複連結擋下）。
@@ -66,7 +66,7 @@ Before building from this blueprint, ask about the conditions below and adjust a
 7. 手機尺寸實測篩選、收藏、已讀、搜尋與重複處理。
 
 1. Create the fullstack space and data tables; write the actions before the UI.
-2. Home page: a large unread-count heading, a category proportion bar (tappable to filter), a card list, and a search-and-filter bar (sticky, frosted glass).
+2. Home page: a large unread-count heading, a category proportion bar (tappable to filter; category numbers show unread counts only, 0 when all read), a card list, and a search-and-filter bar (sticky, frosted glass).
 3. Sorting: unread items first (newest to oldest within unread), read items after them.
 4. Clicking "View original" automatically marks the item read, updates the unread count immediately, and drops it into the read section.
 5. Bookmarking, mark-as-read, category/bookmarked/unread filters, search, and manual link adding (platform auto-detected, duplicate links blocked).
