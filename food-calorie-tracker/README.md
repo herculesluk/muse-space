@@ -6,9 +6,9 @@ This blueprint is written for another Muse: follow it to build your own "Food Ca
 
 ## 用途 / Purpose
 
-影一張食物相或上載相片，AI 辨認餐點內容，逐項估算食物名稱、份量、熱量（kcal）、蛋白質、碳水化合物、脂肪、糖、鈉同纖維。使用者可以修改份量、刪除誤認項目、補加漏認食物，確認後儲存為一餐（早餐／午餐／晚餐／小食）。首頁顯示今日總熱量、每日卡路里 range（按健康活動數據估算，顯示已食落喺 range 邊個位置）、蛋白質進度、三大營養素、餐次記錄同近 7 天走勢；另設 widget，一眼睇今日熱量、蛋白質同最近一餐。所有數字係相片估算，誤差可能幾大，唔係醫療或營養診斷。
+影一張食物相或上載相片後先停低確認，唔好即刻分析：顯示相片問使用者「有冇嘢補充先？」，俾佢打補充（例如走甜／正常甜、少飯、只食一半、幾多人分、冇食某樣）或撳快捷選項，亦可重新影／換相／取消；使用者撳確認開始分析，先由 AI 辨認餐點內容，逐項估算食物名稱、份量、熱量（kcal）、蛋白質、碳水化合物、脂肪、糖、鈉同纖維。使用者可以修改份量、刪除誤認項目、補加漏認食物，確認後儲存為一餐（早餐／午餐／晚餐／小食）。首頁顯示今日總熱量、每日卡路里 range（按健康活動數據估算，顯示已食落喺 range 邊個位置）、蛋白質進度、三大營養素、餐次記錄同近 7 天走勢；另設 widget，一眼睇今日熱量、蛋白質同最近一餐。所有數字係相片估算，誤差可能幾大，唔係醫療或營養診斷。
 
-Take or upload a food photo and let AI identify the meal, estimating each item's name, portion, calories (kcal), protein, carbohydrates, fat, sugar, sodium, and fibre. The user can adjust portions, remove misidentified items, add missed foods, and save the confirmed result as a meal (breakfast / lunch / dinner / snack). The home page shows today's total calories, a daily calorie range (estimated from health activity data, showing where intake sits within the range), protein progress, macronutrients, meal records, and the last-7-days trend; a widget shows today's calories, protein, and the latest meal at a glance. All figures are photo-based estimates with potentially large error, not medical or nutrition diagnosis.
+After taking or uploading a food photo, pause for confirmation instead of analysing immediately: show the photo and ask "Anything to add first?", letting the user type a supplement (for example unsweetened / normal sweetness, less rice, ate only half, shared by how many people, did not eat an item) or tap quick options, and also retake / replace the photo / cancel; only when the user confirms to start analysis does AI identify the meal, estimating each item's name, portion, calories (kcal), protein, carbohydrates, fat, sugar, sodium, and fibre. The user can adjust portions, remove misidentified items, add missed foods, and save the confirmed result as a meal (breakfast / lunch / dinner / snack). The home page shows today's total calories, a daily calorie range (estimated from health activity data, showing where intake sits within the range), protein progress, macronutrients, meal records, and the last-7-days trend; a widget shows today's calories, protein, and the latest meal at a glance. All figures are photo-based estimates with potentially large error, not medical or nutrition diagnosis.
 
 ## 製作前先詢問使用者（情境式問卷） / Ask the User First (Scenario Questionnaire)
 
@@ -60,14 +60,14 @@ Before building from this blueprint, ask about the conditions below, adjust acco
 ## 製作方法（順序） / Build Method (In Order)
 
 1. 飲品預設走甜：分析飲品時預設無糖／走甜計熱量同糖，除非使用者補充講明有糖或正常甜度，介面要標示呢個預設俾使用者改。
-2. 定分析流程：使用者影相／上載 → AI 辨認逐項食物同估算份量 → 回傳每項熱量、蛋白質、碳水、脂肪、糖、鈉、纖維同信心程度 → 使用者逐項改份量（營養素按比例即時重算）、刪誤認、補漏認 → 確認先儲存。唔好未確認就自動入帳。
+2. 定分析流程：使用者影相／上載 → 停喺確認步顯示相片，問有冇補充（文字輸入＋快捷選項，可重新影／換相／取消），唔好一擺相就直接分析 → 使用者確認開始分析 → AI 辨認逐項食物同估算份量（補充內容要傳入分析，例如走甜、少飯、幾多人分、冇食某樣） → 回傳每項熱量、蛋白質、碳水、脂肪、糖、鈉、纖維同信心程度 → 使用者逐項改份量（營養素按比例即時重算）、刪誤認、補漏認 → 確認先儲存。唔好未確認就自動入帳。
 2. 份量估算要俾參照：用常見單位（碗、件、克、毫升）同食物大小參照（例如掌心、拳頭），並顯示估算範圍或信心程度，唔好扮精確。
 3. 建 fullstack 空間，先寫 actions 再做 UI：影相／上載大按鈕、分析結果逐項卡片、今日總攝取、蛋白質進度條、餐次列表、近 7 天走勢圖、刪除記錄。
 4. Widget：細尺寸顯示今日熱量同蛋白質；中／大尺寸加目標進度、最近一餐同近 7 天小圖。撳 widget 入返空間影相記錄。
 5. 空狀態引導：未有記錄時顯示點樣影第一餐，唔放假餐飲數字。
 
 1. Drinks default unsweetened: estimate drink calories and sugar as unsweetened （走甜） unless the user notes sugar/normal sweetness; label this default in the UI so it can be changed.
-2. Define the analysis flow: the user takes/uploads a photo → AI identifies each food item and estimates portions → returns calories, protein, carbohydrates, fat, sugar, sodium, fibre, and a confidence level per item → the user adjusts each portion (nutrients recalculate proportionally in real time), removes misidentifications, and adds missed items → only save after confirmation. Never auto-log before confirmation.
+2. Define the analysis flow: the user takes/uploads a photo → pause on a confirmation step showing the photo and asking for any supplement (text input plus quick options, with retake / replace / cancel); never analyse immediately on upload → the user confirms to start analysis → AI identifies each food item and estimates portions (pass the supplement into the analysis, for example unsweetened, less rice, shared by how many people, did not eat an item) → returns calories, protein, carbohydrates, fat, sugar, sodium, fibre, and a confidence level per item → the user adjusts each portion (nutrients recalculate proportionally in real time), removes misidentifications, and adds missed items → only save after confirmation. Never auto-log before confirmation.
 2. Give portion references: use common units (bowls, pieces, grams, millilitres) and size references (for example palm or fist), and show an estimated range or confidence level instead of pretending to be precise.
 3. Build a fullstack space, writing the actions before the UI: a large take/upload photo button, per-item analysis cards, today's total intake, a protein progress bar, the meal list, a last-7-days trend chart, and record deletion.
 4. Widget: the small size shows today's calories and protein; medium/large sizes add target progress, the latest meal, and a small last-7-days chart. Tapping the widget opens the space to log a meal.
@@ -93,6 +93,7 @@ Actions: `addmeal` (save a confirmed meal), `listmeals` (meal list), `deletemeal
 
 ## 功能規格 / Feature Specification
 
+- 影相／上載後先確認補充：顯示相片問「有冇嘢補充先？」，可打補充或撳快捷選項（走甜、少飯、只食一半、幾多人分等），可重新影／換相／取消，確認先開始分析；分析失敗或睇唔到食物時相片留喺確認步，可補充再試。
 - 影相／上載分析：逐項食物、份量、熱量、蛋白質、碳水、脂肪、糖、鈉、纖維、信心程度。
 - 份量可改，營養素按比例即時重算；可刪誤認項目、補加漏認食物；確認先儲存。
 - 今日總熱量、每日卡路里 range（健康活動數據估算，低過／入面／超咗標示）、蛋白質進度、三大營養素、餐次記錄（早午晚小食）、刪除記錄。飲品預設走甜。
@@ -100,6 +101,7 @@ Actions: `addmeal` (save a confirmed meal), `listmeals` (meal list), `deletemeal
 - Widget：今日熱量、蛋白質、最近一餐（中／大尺寸加進度同走勢小圖），撳入空間。
 - 標明係相片估算、誤差可能大；冇記錄顯示空狀態，唔用假數字。
 
+- Confirm supplements after photo upload: show the photo and ask "Anything to add first?"; the user can type a supplement or tap quick options (unsweetened, less rice, ate only half, shared by how many, etc.), retake / replace / cancel, and analysis starts only after confirmation; if analysis fails or no food is seen, the photo stays on the confirmation step so the user can add a supplement and retry.
 - Photo analysis: per-item foods, portions, calories, protein, carbohydrates, fat, sugar, sodium, fibre, and confidence.
 - Editable portions with proportional real-time nutrient recalculation; remove misidentified items and add missed foods; save only after confirmation.
 - Today's total calories, daily calorie range (from health activity data; below/within/over flagged), protein progress, macronutrients, meal records (breakfast/lunch/dinner/snack), and record deletion. Drinks default unsweetened.
@@ -139,16 +141,19 @@ The blueprint must never contain personal information: no user name, account, pe
 - 混合菜式（例如炒飯、咖喱、火鍋）逐項拆解容易漏，俾使用者補加同改名。
 - 營養目標由使用者自己定；助理唔好代定醫療目標，異常情況建議諮詢專業人士。
 - 相片私隱：依問卷設定決定保留縮圖定分析完即刪，刪除記錄要連相一齊刪。
+- 唔好一上載相就自動分析：必須先俾使用者確認補充先，否則走甜、份量、幾多人分等關鍵資訊會漏，估算更唔準又要重做。
 - 同一餐唔好重複入帳：儲存後鎖定該次分析，重新分析要開新記錄。
 
 - Photo estimates have large error: hidden oil, sauces, sugar, drinks, and portion depth are invisible, so show confidence and an estimated range instead of false precision.
 - Mixed dishes (for example fried rice, curry, hotpot) are easy to under-break-down; let the user add items and rename them.
 - Nutrition targets are set by the user; the assistant must not set medical targets for them, and should suggest professional advice for abnormal situations.
 - Photo privacy: keep thumbnails or delete after analysis per the questionnaire setting, and delete the photo together with its record.
+- Do not auto-analyse as soon as a photo is uploaded: the user must confirm any supplement first, otherwise key facts such as sweetness, portion, and sharing are missed, making estimates less accurate and forcing a redo.
 - Do not double-log the same meal: lock an analysis once saved, and start a new record for a re-analysis.
 
 ## 重建驗證清單 / Rebuild Verification Checklist
 
+- [ ] 影相／上載後先停喺確認步問補充，唔會即刻分析；確認後先分析，補充內容有傳入分析 / After taking/uploading a photo, the flow pauses on the confirmation step asking for supplements and does not analyse immediately; analysis starts only after confirmation, with the supplement passed into it
 - [ ] 影相／上載後逐項分析正確顯示，含熱量、蛋白質同其他營養素 / Photo analysis displays per-item results correctly, including calories, protein, and other nutrients
 - [ ] 改份量後營養素按比例重算，刪／補項目正常 / Portion edits recalculate nutrients proportionally; removing/adding items works
 - [ ] 確認先儲存，今日總攝取、卡路里 range 位置同蛋白質進度正確；飲品預設走甜 / Saving happens only after confirmation; today's totals, calorie-range position, and protein progress are correct; drinks default unsweetened
