@@ -59,15 +59,15 @@ Before building from this blueprint, ask about the following conditions, adjust 
 
 1. 建 fullstack 空間與資料表，先寫 actions 再做 UI；不需要登入、不買東西、不索取憑證。
 2. 匯入公開願望清單全部遊戲（公開頁可能只顯示部分，用官方公開 API 核實完整清單），按 app id 去重。
-3. 每日更新香港價錢、折扣、封面；特價結束時間公開 API 未必提供，由助理查證寫入並可編輯，折扣完結自動清除。
-4. 卡片：大封面、折扣徽章、現價原價、目標價編輯、標已買、刪除；篩選減價中／即將完結／折扣／目標價；統計牌（追蹤中／減價中／48 小時內完）。
+3. 每日更新香港價錢、折扣、封面、推出狀態；特價結束時間公開 API 未必提供，由助理查證寫入並可編輯，折扣完結自動清除。顯示優先次序：`coming_soon`（未推出）優先過 `is_free`（免費）——未推出的遊戲一律顯示「未推出」（有推出日期就連日期顯示），不可因為 API 同時回傳 `is_free=true` 或價錢為 0 就寫「免費」；只有已推出且確實免費的遊戲才顯示「免費」。
+4. 卡片：大封面、折扣徽章、現價原價（未推出顯示「未推出」、已推出免費顯示「免費」）、目標價編輯、標已買、刪除；篩選減價中／即將完結／折扣／目標價；統計牌（追蹤中／減價中／48 小時內完）。
 5. 手動加遊戲：貼商店連結或輸入名字搜尋，加可選目標價，重複自動合併。
 6. 每日排程：先同步願望清單新遊戲（已擁有不加），更新價錢，經 SteamDB 查歷史最低價篩選，只報告平史低／新史低並標明，附商店連結；同一特價活動只提醒一次，新一輪再到史低再提醒。推薦亦只推史低、未擁有、合口味的遊戲，沒有就明說。
 
 1. Build a fullstack space and data tables, writing the actions before the UI; no sign-in, no purchases, and no requesting credentials.
 2. Import all games from the public wishlist (the public page may show only part of it, so verify the complete list with the official public API), de-duplicating by app id.
-3. Update Hong Kong prices, discounts, and covers daily; the public API may not provide sale end times, so the assistant verifies and writes them in, editable, and they are cleared automatically when the discount ends.
-4. Cards: large cover, discount badge, current and original price, target-price editing, mark as bought, delete; filters for on sale / ending soon / discount / target price; stat tiles (tracking / on sale / ending within 48 hours).
+3. Update Hong Kong prices, discounts, covers, and release status daily; the public API may not provide sale end times, so the assistant verifies and writes them in, editable, and they are cleared automatically when the discount ends. Display priority: `coming_soon` (unreleased) takes priority over `is_free` (free) — an unreleased game always shows "未推出 / Coming soon" (with the release date when available), and must never be labelled "免費 / Free" just because the API also returns `is_free=true` or a price of 0; only a released game that is genuinely free shows "免費 / Free".
+4. Cards: large cover, discount badge, current and original price (unreleased shows "Coming soon", released-and-free shows "Free"), target-price editing, mark as bought, delete; filters for on sale / ending soon / discount / target price; stat tiles (tracking / on sale / ending within 48 hours).
 5. Add games manually: paste a store link or search by name, add an optional target price, and merge duplicates automatically.
 6. Daily schedule: first sync new wishlist games (do not add owned ones), update prices, filter by checking historical lows via SteamDB, and report only games beating the historical low / at a new historical low, labelled as such, with store links; alert only once per sale event, and alert again when a new round reaches the historical low again. Recommendations likewise only suggest historical-low, unowned games that match the user's taste, and say so plainly when there are none.
 
@@ -80,6 +80,8 @@ Before building from this blueprint, ask about the following conditions, adjust 
 | appId | number | Steam app id（唯一） / Steam app id (unique) |
 | name | string | 遊戲名 / Game name |
 | priceHkd / originalHkd / discount | number | 香港價錢與折扣 / Hong Kong price and discount |
+| comingSoon / isFree | boolean | 推出狀態與是否免費；顯示時 comingSoon 優先過 isFree / Release status and free flag; comingSoon takes display priority over isFree |
+| releaseDate | string? | 推出日期（未推出時顯示） / Release date (shown while unreleased) |
 | saleEndsAt | string? | 特價完結時間 / Sale end time |
 | targetCents | number? | 目標價 / Target price |
 | bought | boolean | 已買 / Bought |
@@ -95,13 +97,13 @@ Before building from this blueprint, ask about the following conditions, adjust 
 ## 功能規格 / Feature Specification
 
 - 願望清單全量追蹤，每日自動同步新遊戲。
-- 香港價錢、折扣、完結倒數、目標價、已買標記。
+- 香港價錢、折扣、完結倒數、目標價、已買標記；未推出遊戲顯示「未推出」而非「免費」（`coming_soon` 優先過 `is_free`）。
 - 史低篩選提醒，普通特價安靜。
 - 每隻報告遊戲附商店連結。
 - 查價失敗保留舊數據並標 stale。
 
 - Full wishlist tracking, with new games synced automatically every day.
-- Hong Kong price, discount, end countdown, target price, and bought flag.
+- Hong Kong price, discount, end countdown, target price, and bought flag; unreleased games show "Coming soon", not "Free" (`coming_soon` takes priority over `is_free`).
 - Historical-low filtered alerts; ordinary sales stay quiet.
 - Every reported game includes a store link.
 - When a price check fails, keep the old data and mark it stale.
@@ -137,15 +139,18 @@ The blueprint never contains personal information: it must not include the user'
 - 公開願望清單頁可能只顯示部分，要用官方 API 核實總數。
 - 史低貨幣要核對（香港區港幣），查不到史低不要當史低報告。
 - 未查擁有狀態不要推薦；已擁有的不要加入追蹤。
+- 未推出遊戲 API 可能同時回傳 `is_free=true`、價錢 0 或無價錢資料，唔代表免費；顯示邏輯必須先判 `coming_soon` 再判 `is_free`，未推出一律「未推出」，唔好寫「免費」，亦唔好當減價／史低報告。
 
 - The public wishlist page may show only part of the list; verify the total with the official API.
 - Check the currency of the historical low (Hong Kong dollars for the Hong Kong region); if no historical low can be found, do not report it as a historical low.
 - Do not recommend without checking ownership status; do not add owned games to tracking.
+- For unreleased games the API may also return `is_free=true`, a price of 0, or no price data — that does not mean free. Display logic must check `coming_soon` before `is_free`; unreleased games always show "Coming soon", never "Free", and are never reported as a sale or historical low.
 
 ## 重建驗證清單 / Rebuild Verification Checklist
 
 - [ ] 追蹤數量與願望清單總數一致 / Tracked count matches the wishlist total
 - [ ] 價錢與商店核對一致 / Prices match the store
+- [ ] 未推出遊戲顯示「未推出」而非「免費」（coming_soon 優先過 is_free） / Unreleased games show "Coming soon", not "Free" (coming_soon takes priority over is_free)
 - [ ] 史低篩選正確，普通特價不報告 / Historical-low filtering is correct, and ordinary sales are not reported
 - [ ] 目標價、已買、刪除、篩選正常 / Target price, bought, delete, and filters work
 - [ ] 報告每隻遊戲有商店連結 / Every game in the report has a store link
