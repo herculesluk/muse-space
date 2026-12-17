@@ -103,6 +103,11 @@ Before building from this blueprint, ask about the conditions below and adjust a
 - Add items by pasting a link manually, with platform auto-detection; duplicate links show an "already collected" notice.
 - Empty state and loading skeleton screens; when there is no new content, the schedule stays quiet and does not report.
 
+## 視覺風格 / Visual Style
+
+- 白／淺底、白卡髮絲邊框，減少大色塊同陰影，降低文字密度，手機層次清楚；主題色只作小面積標籤／主要按鈕。
+- White/light background with white cards and hairline borders; minimise large colour blocks and shadows, reduce text density, and keep a clear mobile hierarchy. Use the theme colour only for small labels and primary buttons.
+
 ## 助理維護排程 / Assistant Maintenance Schedule
 
 | 項目 / Item | 頻率 / Frequency | 做什麼 / What It Does |

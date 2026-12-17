@@ -8,7 +8,7 @@
       "教學",
       "自動收集"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "muse-dash",
@@ -18,7 +18,7 @@
       "儀表板",
       "總覽"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "saved-places-list",
@@ -29,7 +29,7 @@
       "地方",
       "清單"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "steam-saved-games",
@@ -40,7 +40,7 @@
       "Steam",
       "收藏"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "instagram-year-review",
@@ -62,7 +62,7 @@
       "睡眠",
       "趨勢"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "steam-sale-tracker",
@@ -73,7 +73,7 @@
       "Steam",
       "減價"
     ],
-    "updatedDate": "2026-12-15"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "token-dashboard",
@@ -83,7 +83,7 @@
       "用量",
       "儀表板"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "departure-transport-reminder",
@@ -94,7 +94,7 @@
       "出門",
       "提醒"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "stress-index",
@@ -105,7 +105,7 @@
       "壓力",
       "HRV"
     ],
-    "updatedDate": "2026-12-14"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "food-calorie-tracker",
@@ -116,7 +116,7 @@
       "食物",
       "熱量"
     ],
-    "updatedDate": "2026-12-17"
+    "updatedDate": "2026-12-18"
   },
   {
     "folder": "skill-management-center",
@@ -127,6 +127,6 @@
       "盤點",
       "管理"
     ],
-    "updatedDate": "2026-12-17"
+    "updatedDate": "2026-12-18"
   }
 ]

@@ -140,6 +140,11 @@ Actions: `addmeal` (save a confirmed meal), `listmeals` (meal list), `deletemeal
 - Widget: today's calories, protein, and latest meal (medium/large sizes add progress and a small trend chart), tapping opens the space.
 - Label figures as photo-based estimates with potentially large error; show an empty state when there are no records, never fake numbers.
 
+## 視覺風格 / Visual Style
+
+- 白／淺底、白卡髮絲邊框，減少大色塊同陰影，降低文字密度，手機層次清楚；主題色只作小面積標籤／主要按鈕。
+- White/light background with white cards and hairline borders; minimise large colour blocks and shadows, reduce text density, and keep a clear mobile hierarchy. Use the theme colour only for small labels and primary buttons.
+
 ## 助理維護排程 / Assistant Maintenance Schedule
 
 | 項目 / Item | 頻率 / Frequency | 做什麼 / What to Do |
