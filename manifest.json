@@ -116,7 +116,7 @@
       "食物",
       "熱量"
     ],
-    "updatedDate": "2026-12-18"
+    "updatedDate": "2026-12-19"
   },
   {
     "folder": "skill-management-center",
@@ -128,5 +128,16 @@
       "管理"
     ],
     "updatedDate": "2026-12-18"
+  },
+  {
+    "folder": "muse-house",
+    "name": "Muse 屋",
+    "description": "剖面娃娃屋將空間分房放，撳門小人行過去開門跳去嗰個空間，附搜尋、最近去過同執屋模式",
+    "tags": [
+      "導航",
+      "總覽",
+      "空間"
+    ],
+    "updatedDate": "2026-12-19"
   }
 ]
