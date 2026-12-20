@@ -62,18 +62,18 @@ Before building from this blueprint, ask about the conditions below, adjust acco
 1. 盤點空間：建造時列出使用者而家全部空間（名稱＋slug），逐個確認存在；唔好用範例名單，唔好漏，唔好加唔存在嘅空間。
 2. 分房：按用途將空間分入房間（例如總覽、工具、健康飲食、遊戲、理財、出門），房名同數量跟實際空間調整；每個空間只入一間房，分唔到就放入客廳／未分類，唔好唔見咗。
 3. 建 fullstack 空間，先寫 actions 再做 UI：剖面屋身（屋頂、煙囪、走廊、樓層）、每間房傢俬小圖示同房名、每個空間一扇門（門上寫空間名）。
-4. 跳轉：撳門用平台支援嘅空間跳轉方式真係開到嗰個空間，建造時實測撳到；如果平台唔支援直接跳轉，要明講並俾最接近嘅做法，唔好扮撳到。小人動畫唔好阻住跳轉，撳完短時間內要去到。
-5. 搜尋同最近去過：搜尋空間名，命中嘅門亮起、其他淡化；撳門記錄最近去過（只記空間名同時間，唔記內容），首頁同 widget 顯示。
-6. 「執屋」模式：加房、改房名、加新空間（名稱＋slug）、將空間搬去另一間房、將空間拎走（只係拎出屋，唔刪嗰個空間本身）；所有改動即時儲存，第一次開屋自動入齊盤點到嘅空間同分房。
+4. 跳轉：每扇門同「最近去過」chip 都要係真連結（`<a href>`，新分頁開），唔好用程式延遲跳轉（例如 setTimeout 之後先改 location）——沙盒會擋，撳完會入唔到。小人照行過去開門做動畫，但唔好阻住連結本身；撳門後顯示「開緊…」同一個複製空間名嘅掣做後備（貼去主頁搜尋開），唔好寫「試吓撳多次」呢類假提示。建造時逐扇門實測真係開到；如果平台唔支援直接跳轉，要明講並俾最接近嘅做法，唔好扮撳到。跳唔到或者用返回鍵返嚟嗰陣，小人同門唔可以卡死、成頁門唔可以死晒，要還原可撳狀態。
+5. 搜尋同最近去過：搜尋空間名，命中嘅門亮起、其他淡化，只顯示有命中嘅房；撳門記錄最近去過（只記空間名同時間，唔記內容），首頁同 widget 顯示；已拎走嘅空間要同時喺「最近去過」清走，唔好留死 chip。
+6. 「執屋」模式：加房、改房名、加新空間（名稱＋slug）、將空間搬去另一間房、將空間拎走（只係拎出屋，唔刪嗰個空間本身）；執屋嗰陣撳門唔可以誤跳走，拎走空間／拆房要二次確認，加房／加空間失敗唔可以清走使用者打咗嘅字，slug 格式要即刻驗證；所有改動即時儲存，第一次開屋自動入齊盤點到嘅空間同分房。門牌名唔可以截到剩一隻字，載入失敗要有重試掣。
 7. Widget（若選要）：顯示屋仔、房數／空間數同最近去過，撳入開屋；數字要同屋入面一致。
 8. 空狀態：冇空間入屋時顯示點加第一個空間，唔好用假空間扮有。
 
 1. Inventory spaces: at build time, list all of the user's current spaces (name + slug) and confirm each exists; never use an example list, never miss one, never add a space that does not exist.
 2. Group into rooms: sort spaces by purpose (for example overview, tools, health & food, games, finance, going out), adapting room names and count to the actual spaces; each space lives in exactly one room, and anything unclassifiable goes to the living room / uncategorized rather than disappearing.
 3. Build a fullstack space, actions before UI: a cross-section house (roof, chimney, hallway, floors), furniture icons and a name per room, and one door per space labelled with the space name.
-4. Navigation: tapping a door must really open that space via the platform's supported space-jump mechanism, verified by actually tapping during the build; if the platform cannot jump directly, say so plainly and give the closest alternative — never pretend a tap works. The character animation must not block navigation; the jump happens shortly after the tap.
-5. Search and recently visited: searching a space name lights up matching doors and dims the rest; tapping a door records it as recently visited (space name and time only, no content), shown on the home page and widget.
-6. Tidy mode: add rooms, rename rooms, add a new space (name + slug), move a space to another room, and remove a space from the house (removing from the house never deletes the space itself); all changes save immediately, and the first open auto-populates the inventoried spaces and rooms.
+4. Navigation: every door and recently-visited chip must be a real link (`<a href>`, opening in a new tab), never a programmatic delayed jump (for example changing location after a setTimeout) — the sandbox blocks that and taps go nowhere. The character still walks over and opens the door as animation, but must not block the link itself; after a tap show an "opening…" note plus a copy-space-name button as a fallback (paste it into home search), never a fake "try tapping again" message. Verify every door really opens during the build; if the platform cannot jump directly, say so plainly and give the closest alternative — never pretend a tap works. If a jump fails or the user returns with the back button, the character and doors must not stay stuck or dead; restore the tappable state.
+5. Search and recently visited: searching a space name lights up matching doors and dims the rest, showing only rooms with matches; tapping a door records it as recently visited (space name and time only, no content), shown on the home page and widget; a removed space must also be cleared from recently visited, leaving no dead chips.
+6. Tidy mode: add rooms, rename rooms, add a new space (name + slug), move a space to another room, and remove a space from the house (removing from the house never deletes the space itself); in tidy mode tapping a door must not navigate away, removing a space or demolishing a room needs a second confirmation, a failed add must not clear what the user typed, and slug format is validated immediately; all changes save immediately, and the first open auto-populates the inventoried spaces and rooms. Door labels must not truncate to a single character, and a failed load needs a retry button.
 7. Widget (if chosen): shows the house, room/space counts, and recently visited, tapping opens the house; numbers must match the house.
 8. Empty state: with no spaces in the house, show how to add the first one; never fake spaces.
 
@@ -148,14 +148,14 @@ The blueprint must never contain personal information: no user name, account, pe
 ### 本空間專屬坑 / Space-Specific Pitfalls
 
 - 唔好抄任何現成作品嘅圖、文字或角色：屋同小人都原創，唔用版權角色圖，概念可以借、成品唔可以照搬。
-- 跳轉唔好扮得：撳門要真係去到嗰個空間，建造時逐類實測；平台唔支援就明講限制同替代做法，唔好留死門。
+- 跳轉唔好扮得：撳門要真係去到嗰個空間，建造時逐類實測；平台唔支援就明講限制同替代做法，唔好留死門。門一定要真連結新分頁開，程式延遲跳轉會俾沙盒擋；動畫只係陪襯，唔可以係跳轉嘅前置條件。
 - 拎走空間唔等於刪空間：「執屋」拎走只係拎出屋，唔好掂嗰個空間本身嘅資料；加空間打錯 slug 要有提示，唔好入死門。
 - 屋唔好複製其他空間資料：最近去過只記名同時間，唔好喺屋入面顯示其他空間嘅私人內容。
 - 空間多時手機版唔好擠爆：房可以摺疊或分層碌，門名唔好截到睇唔明，搜尋要幫到搵門。
 - 新空間唔會自動入屋要講明：加新空間後提使用者去「執屋」加，或者建造時講清楚入屋方式，唔好俾人以為唔見咗。
 
 - Never copy any existing work's art, text, or characters: the house and character are original, no copyrighted character art; borrow the concept, never the finished piece.
-- Never fake navigation: tapping a door must really reach that space, verified by real taps at build time; if the platform cannot jump, state the limit and the alternative plainly instead of leaving dead doors.
+- Never fake navigation: tapping a door must really reach that space, verified by real taps at build time; if the platform cannot jump, state the limit and the alternative plainly instead of leaving dead doors. Doors must be real links opening in a new tab — programmatic delayed jumps get blocked by the sandbox; animation is decoration only, never a precondition for navigation.
 - Removing a space is not deleting it: tidy-mode removal only takes it out of the house and must not touch that space's own data; a mistyped slug when adding must warn instead of creating a dead door.
 - The house must not copy other spaces' data: recently visited stores name and time only, and the house never displays other spaces' private content.
 - Many spaces must not crush the phone layout: rooms may collapse or scroll by floor, door names must not truncate into illegibility, and search must actually help find doors.
